@@ -1,0 +1,19 @@
+﻿using Domain.Repositories;
+using Infrastructure.Persistence;
+using Infrastructure.Repositories;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+
+namespace Infrastructure.Extensions
+{
+    public static class ServiceCollectionExtensions
+    {
+        public static void AddInfrastructureServices(this IServiceCollection services,IConfiguration configuration)
+        {
+            services.AddDbContext<RestaurantDbContext>(options=> options.UseSqlServer(configuration.GetConnectionString("RestaurantDb")));
+            services.AddScoped<IRestaurantRepository, RestaurantRepository>();
+        }
+    }
+}

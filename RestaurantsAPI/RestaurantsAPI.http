@@ -1,6 +1,32 @@
-@RestaurantsAPI_HostAddress = http://localhost:5214
+@RestaurantsAPI_HostAddress = https://localhost:7169
 
 GET {{RestaurantsAPI_HostAddress}}/weatherforecast/
 Accept: application/json
+
+###
+
+GET {{RestaurantsAPI_HostAddress}}/api/Restaurants
+
+###
+
+GET {{RestaurantsAPI_HostAddress}}/api/Restaurants/raw
+
+###
+
+@id=2
+DELETE {{RestaurantsAPI_HostAddress}}/api/Restaurants/{{id}}
+
+###
+
+GET {{RestaurantsAPI_HostAddress}}/api/Restaurants/{{id}}
+
+###
+
+PATCH {{RestaurantsAPI_HostAddress}}/api/Restaurants/{id}
+Content-Type: application/json
+
+{
+  //RestaurantDto
+}
 
 ###
