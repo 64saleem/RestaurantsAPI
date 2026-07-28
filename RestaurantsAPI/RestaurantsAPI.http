@@ -12,21 +12,128 @@ GET {{RestaurantsAPI_HostAddress}}/api/Restaurants
 GET {{RestaurantsAPI_HostAddress}}/api/Restaurants/raw
 
 ###
+@id=4
+GET {{RestaurantsAPI_HostAddress}}/api/Restaurants/{{id}}
 
-@id=2
+###
+
+POST {{RestaurantsAPI_HostAddress}}/api/Restaurants
+Content-Type: application/json
+
+  {
+  "name": "MTR",
+  "description": "Best Dosa",
+  "category": "Indian",
+  "hasDelivery": true,
+  "street": "Lalbagh Road",
+  "city": "Bangalore",
+  "state": "KA",
+  "dishes": [
+  {
+      "name": "Masala Dosa",
+      "price": 16.99,
+      "calories": 280.00
+  },
+  {
+      "name": "Rava Dosa",
+      "price": 18.99,
+      "calories": 300.00
+  }
+ ]
+}
+
+###
+
+@id=4
 DELETE {{RestaurantsAPI_HostAddress}}/api/Restaurants/{{id}}
 
 ###
 
-GET {{RestaurantsAPI_HostAddress}}/api/Restaurants/{{id}}
-
-###
 
 PATCH {{RestaurantsAPI_HostAddress}}/api/Restaurants/{id}
 Content-Type: application/json
 
 {
-  //RestaurantDto
+  {
+  "name": "MTR",
+  "description": "Best Vada",
+  "category": "Indian",
+  "street": "St Marks Road",
+  "city": "Bangalore",
+  "state": "KA",
+  "dishes": [
+  {
+    "id":1001,
+      "name": "Masala Dosa",
+      "price": 15.99,
+      "calories": 250.00
+  },
+  {
+    "id":1002,
+      "name": "Rava Dosa",
+      "price": 19.99,
+      "calories": 280.00
+  }
+  ]
+}
 }
 
 ###
+
+@restaurantId=4
+GET {{RestaurantsAPI_HostAddress}}/api/{{restaurantId}}/dishes
+
+###
+@dishId=3
+GET {{RestaurantsAPI_HostAddress}}/api/{{restaurantId}}/dishes/{{dishId}}
+
+###
+
+POST {{RestaurantsAPI_HostAddress}}/api/{{restaurantId}}/dishes
+Content-Type: application/json
+
+
+ [
+{
+      "name": "Rava Dosa",
+       "Description" : "Rava Dosa",
+      "price": 19.99,
+      "calories": 280.00
+  }
+  ,
+  {
+      "name": "Vada",
+       "Description" : "Vada with Sambar",
+      "price": 19.99,
+      "calories": 280.00
+  }
+]
+
+
+###
+
+POST {{RestaurantsAPI_HostAddress}}/api/{{restaurantId}}/dishes
+Content-Type: application/json
+
+  [{
+      "name": "Rava Dosa",
+       "Description" : "Rava Dosa",
+      "price": 19.99,
+      "calories": 280.00
+  }
+  ,
+  {
+      "name": "Rava Dosa",
+       "Description" : "Rava Dosa",
+      "price": 19.99,
+      "calories": 280.00
+  }
+  ]
+
+###
+
+
+DELETE {{RestaurantsAPI_HostAddress}}/api/{{restaurantId}}/dishes
+
+###
+

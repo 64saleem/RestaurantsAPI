@@ -7,7 +7,7 @@
 namespace Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class Init : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -39,6 +39,7 @@ namespace Infrastructure.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Price = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     Calories = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     RestaurantID = table.Column<int>(type: "int", nullable: false)
@@ -66,15 +67,15 @@ namespace Infrastructure.Migrations
 
             migrationBuilder.InsertData(
                 table: "Dishes",
-                columns: new[] { "Id", "Calories", "Name", "Price", "RestaurantID" },
+                columns: new[] { "Id", "Calories", "Description", "Name", "Price", "RestaurantID" },
                 values: new object[,]
                 {
-                    { 1, 0m, "Margherita Pizza", 12.99m, 1 },
-                    { 2, 0m, "Pepperoni Pizza", 14.99m, 1 },
-                    { 3, 0m, "Chicken Kebab", 16.99m, 2 },
-                    { 4, 0m, "Lamb Kebab", 18.99m, 2 },
-                    { 5, 0m, "Chicken Biriyani", 15.99m, 3 },
-                    { 6, 0m, "Mutton Biriyani", 17.99m, 3 }
+                    { 1, 0m, null, "Margherita Pizza", 12.99m, 1 },
+                    { 2, 0m, null, "Pepperoni Pizza", 14.99m, 1 },
+                    { 3, 0m, null, "Chicken Kebab", 16.99m, 2 },
+                    { 4, 0m, null, "Lamb Kebab", 18.99m, 2 },
+                    { 5, 0m, null, "Chicken Biriyani", 15.99m, 3 },
+                    { 6, 0m, null, "Mutton Biriyani", 17.99m, 3 }
                 });
 
             migrationBuilder.CreateIndex(

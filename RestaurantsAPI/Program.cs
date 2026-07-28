@@ -1,8 +1,7 @@
 using Application.Extensions;
 using Infrastructure.Extensions;
-using Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
-using RestaurantsAPI;
+using Microsoft.AspNetCore.Diagnostics;
+using Restaurants_API.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,20 +9,19 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 builder.Services.AddControllers();
+
+builder.Services.AddScoped<ExceptionHandlingMiddleWare>();
 builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddApplicationServices();
 
 var app = builder.Build();
-
-
+app.UseMiddleware<ExceptionHandlingMiddleWare>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-
-
 
 app.UseHttpsRedirection();
 

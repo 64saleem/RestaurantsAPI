@@ -16,9 +16,9 @@ namespace Infrastructure.Repositories
             return restaurants;
         }
 
-        public async Task<Restaurant?> GetbyIdAsync(int RestaurantID)
+        public async Task<Restaurant?> GetbyIdAsync(int restaurantId)
         {
-            var restaurant = await dbcontext.Restaurants.Include(d => d.Dishes).FirstOrDefaultAsync(r=> r.Id== RestaurantID);
+            var restaurant = await dbcontext.Restaurants.Include(d => d.Dishes).FirstOrDefaultAsync(r=> r.Id== restaurantId);
             return restaurant;
         }
 

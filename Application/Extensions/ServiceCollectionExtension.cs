@@ -9,6 +9,7 @@ namespace Application.Extensions
         public static void AddApplicationServices(this IServiceCollection services)
         {
             services.AddScoped<IRestaurantService, RestaurantService>();    
+            services.AddScoped<IDishService,DishService>();
         }
     }
 }

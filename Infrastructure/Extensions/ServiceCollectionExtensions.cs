@@ -14,6 +14,7 @@ namespace Infrastructure.Extensions
         {
             services.AddDbContext<RestaurantDbContext>(options=> options.UseSqlServer(configuration.GetConnectionString("RestaurantDb")));
             services.AddScoped<IRestaurantRepository, RestaurantRepository>();
+            services.AddScoped<IDishRepository,DishRepository>();
         }
     }
 }
