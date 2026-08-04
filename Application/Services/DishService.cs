@@ -1,4 +1,5 @@
 ﻿using Application.DTO;
+using AutoMapper;
 using Domain.Entities;
 using Domain.Exceptions;
 using Domain.Repositories;
@@ -9,13 +10,13 @@ using System.Text;
 
 namespace Application.Services
 {
-    public class DishService(IRestaurantRepository restaurantRepository, IDishRepository dishRepository, ILogger<DishService> logger) : IDishService
+    public class DishService(IRestaurantRepository restaurantRepository, IDishRepository dishRepository, ILogger<DishService> logger, IMapper mapper) : IDishService
     {
         public async Task<DishDto> GetDishAsync(int restaurantId, int dishId)
         {
             logger.LogInformation("Getting Dish..");
             var restaurant = await restaurantRepository.GetbyIdAsync(restaurantId) ?? throw new NotFoundException($"Restaurant {restaurantId} does not exist");
-            var dish = DishDto.FromEntity(restaurant.Dishes.FirstOrDefault(x => x.Id == dishId)!) ?? throw new NotFoundException($"Dish {dishId} does not exist");
+            var dish = mapper.Map<DishDto>(restaurant.Dishes.FirstOrDefault(x => x.Id == dishId)!) ?? throw new NotFoundException($"Dish {dishId} does not exist");
             return dish;
         }
 
@@ -23,23 +24,22 @@ namespace Application.Services
         {
             logger.LogInformation("Getting Dishes..");
             var restaurant = await restaurantRepository.GetbyIdAsync(restaurantId) ?? throw new NotFoundException($"Restaurant {restaurantId} does not exist");
-            var rDto = RestaurantDto.FromEntity(restaurant);
+            var rDto = mapper.Map<RestaurantDto>(restaurant);
             return rDto.Dishes;
         }
         public async Task<List<DishDto>> AddDishesAsync(int restaurantId, List<DishDto> dDto)
         {
-            logger.LogInformation("Adding Dish...");
-
+            logger.LogInformation("Adding Dishes...");
             var restaurant = await restaurantRepository.GetbyIdAsync(restaurantId)?? throw new NotFoundException($"Restaurant {restaurantId} does not exist"); ;
             dDto.ForEach(x => x.RestaurantID = restaurantId);
-            List<Dish> dishList = dDto.Select(x => DishDto.ToEntity(x)).ToList();
+            var dishList =  mapper.Map<List<Dish>>(dDto);
             var results = await dishRepository.Create(dishList);
-            return results.Select(x => DishDto.FromEntity(x)).ToList()!;
+            return mapper.Map<List<DishDto>>(results);
         }
 
         public async Task DeleteDishAync(int restaurantId)
         {
-            logger.LogInformation("Deleting Dish...");
+            logger.LogInformation("Deleting Dishes...");
 
             var restaurant = await restaurantRepository.GetbyIdAsync(restaurantId)?? throw new NotFoundException($"Restaurant {restaurantId} does not exist");
             var dishes = restaurant.Dishes;
@@ -52,10 +52,9 @@ namespace Application.Services
             logger.LogInformation("Adding Dish...");
             dDto.RestaurantID = restaurantId;
             var restaurant = await restaurantRepository.GetbyIdAsync(restaurantId)?? throw new NotFoundException($"Restaurant {restaurantId} does not exist");
-           
-            var dish = DishDto.ToEntity(dDto);
+            var dish = mapper.Map<Dish>(dDto);
             var results = await dishRepository.Create(dish);
-            return DishDto.FromEntity(results);
+            return mapper.Map<DishDto>(results);
         }
     }
 }

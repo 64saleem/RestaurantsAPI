@@ -10,6 +10,7 @@ namespace Application.Extensions
         {
             services.AddScoped<IRestaurantService, RestaurantService>();    
             services.AddScoped<IDishService,DishService>();
+            services.AddAutoMapper(cfg => { }, typeof(ServiceCollectionExtensions).Assembly);
         }
     }
 }

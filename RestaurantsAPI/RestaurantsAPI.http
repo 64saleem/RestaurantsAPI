@@ -12,7 +12,7 @@ GET {{RestaurantsAPI_HostAddress}}/api/Restaurants
 GET {{RestaurantsAPI_HostAddress}}/api/Restaurants/raw
 
 ###
-@id=4
+@id=9
 GET {{RestaurantsAPI_HostAddress}}/api/Restaurants/{{id}}
 
 ###
@@ -25,17 +25,21 @@ Content-Type: application/json
   "description": "Best Dosa",
   "category": "Indian",
   "hasDelivery": true,
-  "street": "Lalbagh Road",
+  "street": "St. Marks Road",
   "city": "Bangalore",
   "state": "KA",
   "dishes": [
   {
+
       "name": "Masala Dosa",
+      "description": "Masala Dosa",
       "price": 16.99,
       "calories": 280.00
   },
   {
+
       "name": "Rava Dosa",
+      "description": "Rive Dosa",
       "price": 18.99,
       "calories": 300.00
   }
@@ -44,47 +48,51 @@ Content-Type: application/json
 
 ###
 
-@id=4
+
 DELETE {{RestaurantsAPI_HostAddress}}/api/Restaurants/{{id}}
 
 ###
 
 
-PATCH {{RestaurantsAPI_HostAddress}}/api/Restaurants/{id}
+PATCH {{RestaurantsAPI_HostAddress}}/api/Restaurants/{{id}}
 Content-Type: application/json
-
-{
   {
   "name": "MTR",
-  "description": "Best Vada",
+  "description": "Best Dosa",
   "category": "Indian",
-  "street": "St Marks Road",
-  "city": "Bangalore",
-  "state": "KA",
+  "street": "Lalbagh Road",
+  "city": "Bng",
+  "state": "Karnataka",
   "dishes": [
   {
-    "id":1001,
+     "id": 49,
       "name": "Masala Dosa",
-      "price": 15.99,
-      "calories": 250.00
+      "description": "Ghee Masala Dosa",
+      "price": 16.99,
+      "calories": 280.00
   },
   {
-    "id":1002,
+      "id": 50,
       "name": "Rava Dosa",
-      "price": 19.99,
-      "calories": 280.00
+      "description": "Ghee Rava Dosa",
+      "price": 18.99,
+      "calories": 300.00
+  },
+  {
+      "name": "Vada",
+      "description": "Medu Vada",
+      "price": 12.99,
+      "calories": 200.00
   }
   ]
 }
-}
-
 ###
 
-@restaurantId=4
+@restaurantId=9
 GET {{RestaurantsAPI_HostAddress}}/api/{{restaurantId}}/dishes
 
 ###
-@dishId=3
+@dishId=50
 GET {{RestaurantsAPI_HostAddress}}/api/{{restaurantId}}/dishes/{{dishId}}
 
 ###
@@ -94,18 +102,17 @@ Content-Type: application/json
 
 
  [
-{
-      "name": "Rava Dosa",
-       "Description" : "Rava Dosa",
-      "price": 19.99,
-      "calories": 280.00
-  }
-  ,
   {
-      "name": "Vada",
-       "Description" : "Vada with Sambar",
-      "price": 19.99,
-      "calories": 280.00
+    "name": "Chicken Kebab",
+    "description": null,
+    "price": 16.99,
+    "calories": 0.00
+  },
+  {
+    "name": "Lamb Kebab",
+    "description": null,
+    "price": 18.99,
+    "calories": 0.00
   }
 ]
 
