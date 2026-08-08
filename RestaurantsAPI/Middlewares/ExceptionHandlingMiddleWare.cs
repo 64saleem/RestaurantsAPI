@@ -9,7 +9,10 @@ namespace Restaurants_API.Middlewares
         {
             try
             {
-               await next.Invoke(context);
+                var stopWatch = System.Diagnostics.Stopwatch.StartNew();
+                await next.Invoke(context);
+                stopWatch.Stop();
+                logger.LogInformation("Request {Method} {Path} executed in {ElapsedMilliseconds}ms", context.Request.Method, context.Request.Path, stopWatch.ElapsedMilliseconds);
 
             }
             catch (NotFoundException ex)

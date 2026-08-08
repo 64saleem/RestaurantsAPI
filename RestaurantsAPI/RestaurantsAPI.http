@@ -12,7 +12,7 @@ GET {{RestaurantsAPI_HostAddress}}/api/Restaurants
 GET {{RestaurantsAPI_HostAddress}}/api/Restaurants/raw
 
 ###
-@id=4
+@id=12
 GET {{RestaurantsAPI_HostAddress}}/api/Restaurants/{{id}}
 
 ###
@@ -44,7 +44,7 @@ Content-Type: application/json
 
 ###
 
-@id=4
+@id=12
 DELETE {{RestaurantsAPI_HostAddress}}/api/Restaurants/{{id}}
 
 ###

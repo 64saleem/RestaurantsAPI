@@ -12,7 +12,9 @@ namespace Infrastructure.Extensions
     {
         public static void AddInfrastructureServices(this IServiceCollection services,IConfiguration configuration)
         {
-            services.AddDbContext<RestaurantDbContext>(options=> options.UseSqlServer(configuration.GetConnectionString("RestaurantDb")));
+            services.AddDbContext<RestaurantDbContext>(options=> options
+            .UseSqlServer(configuration.GetConnectionString("RestaurantDb"))
+            .EnableSensitiveDataLogging());
             services.AddScoped<IRestaurantRepository, RestaurantRepository>();
             services.AddScoped<IDishRepository,DishRepository>();
         }

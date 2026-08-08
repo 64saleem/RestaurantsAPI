@@ -28,7 +28,9 @@ namespace Application.DTO
                 Name = dish.Name,
                 Description= dish.Description,
                 Price = dish.Price,
-                Calories = dish.Calories
+                Calories = dish.Calories,
+                RestaurantID = dish.RestaurantID
+
             };
         }
 
