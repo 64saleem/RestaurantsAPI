@@ -25,6 +25,8 @@ builder.Services.AddSerilog((context, configuration) =>
     configuration.ReadFrom.Configuration(builder.Configuration);
 });
 
+  
+
 builder.Services.AddScoped<ExceptionHandlingMiddleWare>();
 builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddApplicationServices();

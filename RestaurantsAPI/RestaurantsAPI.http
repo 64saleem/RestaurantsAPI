@@ -1,18 +1,10 @@
 @RestaurantsAPI_HostAddress = https://localhost:7169
-
-GET {{RestaurantsAPI_HostAddress}}/weatherforecast/
-Accept: application/json
-
 ###
-
+/// Restaurants
 GET {{RestaurantsAPI_HostAddress}}/api/Restaurants
 
 ###
-
-GET {{RestaurantsAPI_HostAddress}}/api/Restaurants/raw
-
-###
-@id=12
+@id=16
 GET {{RestaurantsAPI_HostAddress}}/api/Restaurants/{{id}}
 
 ###
@@ -21,117 +13,83 @@ POST {{RestaurantsAPI_HostAddress}}/api/Restaurants
 Content-Type: application/json
 
   {
-  "name": "MTR",
-  "description": "Best Dosa",
-  "category": "Indian",
-  "hasDelivery": true,
-  "street": "Lalbagh Road",
-  "city": "Bangalore",
-  "state": "KA",
-  "dishes": [
-  {
-      "name": "Masala Dosa",
-      "price": 16.99,
-      "calories": 280.00
-  },
-  {
-      "name": "Rava Dosa",
-      "price": 18.99,
-      "calories": 300.00
-  }
- ]
+    "name": "Pizza Hut",
+    "description": "Best pizza in town",
+    "category": "Italian",
+    "hasDelivery": true,
+    "street": "church street",
+    "city": "Bangalore",
+    "state": "KA",
+    "dishes": [
+      {
+        "name": "Margherita Pizza",
+        "description": null,
+        "price": 12.99,
+        "calories": 0.00,
+        "restaurantID": 12
+      },
+      {
+        "name": "Pepperoni Pizza",
+        "description": null,
+        "price": 14.99,
+        "calories": 0.00,
+        "restaurantID": 12
+      }
+    ]
+
 }
 
 ###
 
-@id=12
+@id=17
 DELETE {{RestaurantsAPI_HostAddress}}/api/Restaurants/{{id}}
 
 ###
 
 
-PATCH {{RestaurantsAPI_HostAddress}}/api/Restaurants/{id}
+PATCH {{RestaurantsAPI_HostAddress}}/api/Restaurants/{{id}}
 Content-Type: application/json
 
 {
-  {
-  "name": "MTR",
-  "description": "Best Vada",
-  "category": "Indian",
-  "street": "St Marks Road",
-  "city": "Bangalore",
-  "state": "KA",
-  "dishes": [
-  {
-    "id":1001,
-      "name": "Masala Dosa",
-      "price": 15.99,
-      "calories": 250.00
-  },
-  {
-    "id":1002,
-      "name": "Rava Dosa",
-      "price": 19.99,
-      "calories": 280.00
-  }
-  ]
-}
+    "name": "Pizza Hut 1",
+    "description": "Best pizza",
+    "category": "Italian",
+    "hasDelivery": true,
+    "street": "church street1",
+    "city": "Bangalore1",
+    "state": "KA1"
 }
 
 ###
 
-@restaurantId=4
+/// Dishes
+@restaurantId=16
 GET {{RestaurantsAPI_HostAddress}}/api/{{restaurantId}}/dishes
 
 ###
-@dishId=3
+@dishId=67
 GET {{RestaurantsAPI_HostAddress}}/api/{{restaurantId}}/dishes/{{dishId}}
 
 ###
 
 POST {{RestaurantsAPI_HostAddress}}/api/{{restaurantId}}/dishes
 Content-Type: application/json
-
-
  [
-{
-      "name": "Rava Dosa",
-       "Description" : "Rava Dosa",
-      "price": 19.99,
-      "calories": 280.00
-  }
-  ,
-  {
-      "name": "Vada",
-       "Description" : "Vada with Sambar",
-      "price": 19.99,
-      "calories": 280.00
-  }
-]
-
+       {
+        "name": "Margherita Pizza",
+        "description": null,
+        "price": 12.99,
+        "calories": 240.00
+      },
+      {
+        "name": "Pepperoni Pizza",
+        "description": null,
+        "price": 14.99,
+        "calories":250.00
+      }
+    ]
 
 ###
-
-POST {{RestaurantsAPI_HostAddress}}/api/{{restaurantId}}/dishes
-Content-Type: application/json
-
-  [{
-      "name": "Rava Dosa",
-       "Description" : "Rava Dosa",
-      "price": 19.99,
-      "calories": 280.00
-  }
-  ,
-  {
-      "name": "Rava Dosa",
-       "Description" : "Rava Dosa",
-      "price": 19.99,
-      "calories": 280.00
-  }
-  ]
-
-###
-
 
 DELETE {{RestaurantsAPI_HostAddress}}/api/{{restaurantId}}/dishes
 
