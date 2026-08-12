@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using RestaurantsAPI.Security;
 
 namespace RestaurantsAPI.Controllers
 {
@@ -13,6 +15,7 @@ namespace RestaurantsAPI.Controllers
             _weatherForecastService = weatherForecastService;
         }
 
+        [Authorize]
         [HttpGet(Name = "GetWeatherForecast")]
         public IEnumerable<WeatherForecast> Get()
         {

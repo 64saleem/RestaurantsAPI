@@ -1,6 +1,8 @@
 @RestaurantsAPI_HostAddress = http://localhost:5214
 
 GET {{RestaurantsAPI_HostAddress}}/weatherforecast/
+X-API-KEY: ApiKey_RoFNmOWFaKuWwPiIxcTdmdGnpN8kv5bh2dpAyX8zFjc=
 Accept: application/json
+
 
 ###
