@@ -1,4 +1,5 @@
-﻿using Application.Behaviours;
+﻿using Application.ApiKeys.Services;
+using Application.Behaviours;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -16,6 +17,7 @@ namespace Application.Extensions
                 cfg.AddOpenBehavior(typeof(ValidationBehaviour<,>));
             });
             services.AddValidatorsFromAssembly(applicationAssembly);
+            services.AddScoped<IApiKeyService, ApiKeyService>();
         }
     }
 }

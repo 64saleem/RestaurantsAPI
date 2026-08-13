@@ -10,10 +10,11 @@ using System.Text;
 
 namespace Infrastructure.Persistence
 {
-    public class RestaurantDbContext(DbContextOptions<RestaurantDbContext> options, IConfiguration configuration) : DbContext(options)
+    public class RestaurantDbContext(DbContextOptions<RestaurantDbContext> options) : DbContext(options)
     {
         internal DbSet<Restaurant> Restaurants { get; set; }
         internal DbSet<Dish> Dishes { get; set; }
+        internal DbSet<ApiKey> ApiKeys { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

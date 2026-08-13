@@ -8,6 +8,7 @@ using Application.Restaurants.Queries.GetAllRestaurants;
 using Application.Restaurants.Queries.GetRestaurantById;
 using Application.Restaurants.Commands.Delete;
 using Application.Restaurants.Commands.Update;
+using Microsoft.AspNetCore.Authorization;
 
 namespace RestaurantsAPI.Controllers
 {
@@ -16,6 +17,7 @@ namespace RestaurantsAPI.Controllers
     public class RestaurantController(IMediator mediator) : ControllerBase
     {
         [HttpGet]
+        [Authorize]
         public async Task<IActionResult> GetRestaurants()
         {
             var result = await mediator.Send(new GetAllRestaurantsQuery());

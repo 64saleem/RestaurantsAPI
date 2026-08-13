@@ -2,6 +2,7 @@
 ###
 /// Restaurants
 GET {{RestaurantsAPI_HostAddress}}/api/Restaurants
+x-api-key: ApiKey_eRq/Y9y73rE4fndx6Az/J/OVjX1l6JBP/pGX48A9GtM=
 
 ###
 @id=16
@@ -41,7 +42,7 @@ Content-Type: application/json
 
 ###
 
-@id=17
+@id=16
 DELETE {{RestaurantsAPI_HostAddress}}/api/Restaurants/{{id}}
 
 ###
@@ -95,3 +96,12 @@ DELETE {{RestaurantsAPI_HostAddress}}/api/{{restaurantId}}/dishes
 
 ###
 
+/// ApiKey
+POST {{RestaurantsAPI_HostAddress}}/api/apikey
+Content-Type: application/json
+
+{
+  "ClientID" : "Test Client2"
+}
+
+###

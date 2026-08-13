@@ -17,6 +17,7 @@ namespace Infrastructure.Extensions
             .EnableSensitiveDataLogging());
             services.AddScoped<IRestaurantRepository, RestaurantRepository>();
             services.AddScoped<IDishRepository,DishRepository>();
+            services.AddScoped<IApiKeyRepository, ApiKeyRepository>();
         }
     }
 }
