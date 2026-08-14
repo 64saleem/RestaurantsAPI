@@ -1,4 +1,5 @@
 ﻿using Domain.Repositories;
+using Infrastructure.Authentication;
 using Infrastructure.Persistence;
 using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +13,8 @@ namespace Infrastructure.Extensions
     {
         public static void AddInfrastructureServices(this IServiceCollection services,IConfiguration configuration)
         {
+            services.AddAuthentication("ApiKey")
+            .AddScheme<ApiKeyAuthenticationOptions, ApiKeyAuthenticationHandler>("ApiKey", null);
             services.AddDbContext<RestaurantDbContext>(options=> options
             .UseSqlServer(configuration.GetConnectionString("RestaurantDb"))
             .EnableSensitiveDataLogging());

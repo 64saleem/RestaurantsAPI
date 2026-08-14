@@ -1,18 +1,17 @@
-﻿using Application.ApiKeys.Services;
-using Azure.Core;
+﻿using Domain.Repositories;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Serilog.Core;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
-using System.Text.Json;
 
-namespace RestaurantsAPI.Authentication
+
+namespace Infrastructure.Authentication
 {
     public class ApiKeyAuthenticationHandler(IOptionsMonitor<ApiKeyAuthenticationOptions> options, ILoggerFactory logger, UrlEncoder urlEncoder,
-        IApiKeyService apiKeyService) :AuthenticationHandler<ApiKeyAuthenticationOptions>(options, logger, urlEncoder)
+        IApiKeyRepository apiKeyRepository) : AuthenticationHandler<ApiKeyAuthenticationOptions>(options, logger, urlEncoder)
     {
         private string _failureReason = string.Empty;
         protected override async Task<AuthenticateResult> HandleAuthenticateAsync()
@@ -25,7 +24,7 @@ namespace RestaurantsAPI.Authentication
                 return AuthenticateResult.NoResult();
             }
 
-            var apiKey = await apiKeyService.GetApiKeyAsync(extractedKey);
+            var apiKey = await apiKeyRepository.GetApiKeyAsync(extractedKey);
 
             if (string.IsNullOrEmpty(apiKey?.Key) || apiKey.Key != extractedKey)
             {
@@ -47,14 +46,14 @@ namespace RestaurantsAPI.Authentication
 
         protected override async Task HandleChallengeAsync(AuthenticationProperties properties)
         {
-                var problemDetails = new ProblemDetails
-                {
-                    Status = StatusCodes.Status401Unauthorized,
-                    Title = "Unauthorized",
-                    Detail = _failureReason ?? "A valid API key is required",
-                    Type = "https://tools.ietf.org/html/rfc9110#section-15.5.2"
-                };
-                await Context.Response.WriteAsJsonAsync(problemDetails);
+            var problemDetails = new ProblemDetails
+            {
+                Status = StatusCodes.Status401Unauthorized,
+                Title = "Unauthorized",
+                Detail = _failureReason ?? "A valid API key is required",
+                Type = "https://tools.ietf.org/html/rfc9110#section-15.5.2"
+            };
+            await Context.Response.WriteAsJsonAsync(problemDetails);
         }
     }
 }

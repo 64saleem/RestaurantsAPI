@@ -1,5 +1,4 @@
 ﻿using Microsoft.OpenApi;
-using RestaurantsAPI.Authentication;
 using Serilog;
 
 namespace RestaurantsAPI.Extensions
@@ -8,8 +7,7 @@ namespace RestaurantsAPI.Extensions
     {
         public static void AddPresentationServices(this IServiceCollection services, IConfiguration Configuration)
         {
-            services.AddAuthentication("ApiKey")
-             .AddScheme<ApiKeyAuthenticationOptions, ApiKeyAuthenticationHandler>("ApiKey", null);
+           
             services.AddSwaggerGen(cfg =>
             {
                 cfg.AddSecurityDefinition("ApiKey", new OpenApiSecurityScheme

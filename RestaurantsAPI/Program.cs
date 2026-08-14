@@ -3,7 +3,6 @@ using Infrastructure.Extensions;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.OpenApi;
 using Restaurants_API.Middlewares;
-using RestaurantsAPI.Authentication;
 using RestaurantsAPI.Extensions;
 using Serilog;
 using Serilog.Events;
